@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مترجم عربي ⇄ فارسي | هايثم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Tajawal','Vazirmatn',sans-serif}
+    body{background:#f5f7fa;padding:30px;direction:rtl}
+    .header{text-align:center;margin-bottom:20px}
+    .header h1{font-size:2.2rem;color:#2c3e50;font-weight:600}
+    .translator-container{display:flex;justify-content:center;gap:30px;flex-wrap:wrap}
+    .lang-box{background:white;width:320px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,0.05)}
+    .lang-header{display:flex;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #eee}
+    .icons{display:flex;gap:12px}
+    .icon-btn{font-size:1.3rem;color:#3498db;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+    .icon-btn:hover{background:#f1f3ff}
+    textarea{width:100%;min-height:160px;padding:20px;border:none;font-size:1.1rem;line-height:1.6;direction:rtl;outline:none}
+    .controls{display:flex;flex-direction:column;align-items:center;gap:15px;margin:20px 0}
+    .swap-btn{width:50px;height:50px;border-radius:50%;background:white;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer}
+    .swap-btn:hover{background:#f1f3ff;border-color:#3498db}
+    .translate-btn{width:100%;padding:12px 20px;background:#3498db;color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer}
+    .signature{text-align:center;margin-top:50px}
+    .signature-box{display:inline-flex;align-items:center;gap:15px;padding:15px 25px;background:white;border-radius:30px;box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+    .signature-img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #3498db}
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>مترجم عربي ⇄ فارسي</h1>
+  </div>
+
+  <div class="translator-container">
+    <!-- الحقل الفارسي -->
+    <div class="lang-box">
+      <div class="lang-header">
+        <span>فارسي</span>
+        <div class="icons">
+          <span class="icon-btn" onclick="speak('fa-IR',document.getElementById('faText').value)">🔊</span>
+        </div>
+      </div>
+      <textarea id="faText" placeholder="متن فارسی را اینجا بنویسید..."></textarea>
+    </div>
+
+    <!-- أزرار التحكم -->
+    <div class="controls">
+      <div class="swap-btn" onclick="swapTexts()">⇄</div>
+      <button class="translate-btn" onclick="translate('fa','ar')">← عربي</button>
+      <button class="translate-btn" onclick="translate('ar','fa')">فارسي →</button>
+    </div>
+
+    <!-- الحقل العربي -->
+    <div class="lang-box">
+      <div class="lang-header">
+        <span>العربية</span>
+        <div class="icons">
+          <span class="icon-btn" onclick="speak('ar-SA',document.getElementById('arText').value)">🔊</span>
+        </div>
+      </div>
+      <textarea id="arText" placeholder="اكتب النص العربي هنا..."></textarea>
+    </div>
+  </div>
+
+  <div class="signature">
+    <div class="signature-box">
+      <img src="images/HAITHAM.jpg.jpg" class="signature-img">
+      <div>هايثم النعيمي</div>
+    </div>
+  </div>
+
+  <script>
+    // قراءة النص بصوت عالٍ
+    function speak(lang, text) {
+      if (!text.trim() || !('speechSynthesis' in window)) return;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = 0.9;
+      speechSynthesis.speak(utterance);
+    }
+
+    // تبديل النصوص
+    function swapTexts() {
+      const ar = document.getElementById('arText');
+      const fa = document.getElementById('faText');
+      [ar.value, fa.value] = [fa.value, ar.value];
+    }
+
+    // فتح Google Translate في نافذة منبثقة
+    function translate(fromLang, toLang) {
+      let text = fromLang === 'ar' ? 
+        document.getElementById('arText').value : 
+        document.getElementById('faText').value;
+
+      if (!text.trim()) {
+        alert('يرجى إدخال نص للترجمة!');
+        return;
+      }
+
+      // ترميز النص ليكون آمنًا في الرابط
+      const encodedText = encodeURIComponent(text);
+      const url = `https://translate.google.com/?sl=${fromLang}&tl=${toLang}&text=${encodedText}&op=translate`;
+
+      // فتح نافذة منبثقة أنيقة
+      window.open(url, 'translator', 'width=800,height=600,scrollbars=yes,resizable=yes');
+    }
+  </script>
+
+</body>
+</html>
